@@ -1,27 +1,19 @@
-# VantUP synthetic demo (v8.4 engine)
+# VantUP upload-first demo
 
-This package contains a **separate demonstration deployment** of the supplied v8.4 Streamlit application. It uses only fabricated SAP-like Excel inputs. No real SAP exports or Turso credentials are included.
+This is an upload-first launcher for your **existing** VantUP v8.4 synthetic demo app.py. It does not auto-load the synthetic reports. It calls the same SAP import, projection, prioritization and buyer-workflow functions from the existing app.
 
-## Run locally
+## Deployment
+1. Keep the current `app.py` in the repository.
+2. Add `upload_app.py` from this package to the same repository root.
+3. Ensure `requirements.txt` (with `.txt` extension) is in the repository root.
+4. In Streamlit Cloud app settings, change **Main file path** to `upload_app.py`. If the setting cannot be changed, create a new app pointing at the same repository and this file.
+5. Reboot/redeploy.
+6. Upload EPP, MMC and Stock, then click **Calculate priorities**.
 
-```bash
-python -m pip install -r requirements.txt
-streamlit run app.py
-```
+## Data protection
+This is a demo deployment, not a security-approved customer environment. It reuses local SQLite workflow persistence from the existing demo. It stores selected material, supplier and PO identifiers and action history. Do not upload confidential SAP exports to a public/unapproved deployment. Use the synthetic files first. The underlying v8.4 engine includes customer-specific assumptions that require validation for any different SAP environment.
 
-## Deploy separately
-
-1. Create a **new private repository** for this demo; do not replace the live VantUP repository.
-2. Upload the contents of this ZIP to the repository.
-3. Deploy `app.py` as a **separate** Streamlit Community Cloud app.
-4. Restrict app access to invited demo viewers. Do **not** set `TURSO_DATABASE_URL` or `TURSO_AUTH_TOKEN`. This demo forces local SQLite regardless.
-5. Do not upload real customer SAP data. The demo automatically loads its own synthetic reports and does not expose the normal upload flow.
-
-## Important limitations
-
-- The demo uses the supplied v8.4 decision engine; it is **not a new production release**.
-- The fictional scenarios are illustrative, not a complete accuracy test or proof of ROI.
-- Local SQLite records are demo-only and may disappear after redeployment. No multi-user tenant isolation is implemented.
-- Do not treat the example PO values as savings or real commercial impact.
-- The original v8.4 legacy code remains in this demo source; production hardening is still required.
-- This package is intentionally separate from any live company data and database.
+## Notes
+- Requires existing v8.4 demo `app.py`; this ZIP intentionally does not replace it.
+- The UI will not calculate until all three files are supplied.
+- Uses the real v8.4 processing pipeline, not a newly invented priority algorithm.
